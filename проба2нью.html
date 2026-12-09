@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня «Тихий час» — ремесленный кофе</title>
+<style>
+  :root{
+    --bg:#120d0a;
+    --bg-2:#1c1410;
+    --fg:#f6ece1;
+    --muted:#b6a393;
+    --line:rgba(246,236,225,.12);
+    --gold:#d9a066;
+    --gold-2:#e8b877;
+    --card:rgba(255,255,255,.045);
+    --card-solid:#1f1611;
+    --shadow:0 30px 60px -20px rgba(0,0,0,.7);
+    --radius:22px;
+    --font-display:"Georgia","Times New Roman",serif;
+    --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+  /* Верхняя полоска с заказом */
+  .top-bar{
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));
+    color:#1a120c;
+    text-align:center;
+    font-size:.82rem;
+    letter-spacing:.08em;
+    padding:8px 16px;
+  }
+  .top-bar a{color:#1a120c;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(26,18,12,.4)}
+  .top-bar a:hover{border-bottom-color:#1a120c}
+
+  /* Декоративная подложка */
+  .bg-decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.5}
+  .glow.a{width:520px;height:520px;top:-160px;left:-120px;background:radial-gradient(circle,#8a5a2b,transparent 70%)}
+  .glow.b{width:600px;height:600px;bottom:-220px;right:-180px;background:radial-gradient(circle,#4a2f6b,transparent 70%)}
+  .glow.c{width:420px;height:420px;top:45%;left:55%;background:radial-gradient(circle,#7a3b2a,transparent 70%);opacity:.35}
+
+  /* Хедер */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(18,13,10,.55);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:16px;flex-wrap:wrap}
+  .logo{font-family:var(--font-display);font-size:1.3rem;letter-spacing:.02em}
+  .logo b{color:var(--gold-2)}
+  .logo small{display:block;font-family:var(--font-body);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  nav{display:flex;gap:26px;flex-wrap:wrap}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;
+    position:relative;padding:6px 0;transition:color .25s ease;
+  }
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  nav a:hover{color:var(--fg)}
+  nav a:hover::after{transform:scaleX(1)}
+
+  /* Hero */
+  .hero{position:relative;padding:120px 0 96px;text-align:center}
+  .hero .eyebrow{
+    display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+    font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);
+    background:rgba(217,160,102,.08);margin-bottom:28px;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    line-height:1.05;
+    letter-spacing:-.02em;
+    font-weight:400;
+    max-width:15ch;
+    margin:0 auto;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-2)}
+  .hero p{color:var(--muted);max-width:48ch;margin:26px auto 0;font-size:1.05rem}
+  .cta-row{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;border-radius:999px;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;
+    text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a120c;box-shadow:0 18px 40px -18px rgba(217,160,102,.8)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 24px 50px -18px rgba(217,160,102,.9)}
+  .btn.ghost{border:1px solid var(--line);color:var(--fg)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+
+  /* Заголовки секций */
+  section{padding:96px 0;position:relative}
+  .sec-head{margin-bottom:44px}
+  .sec-head .kicker{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
+  .sec-head h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:400;line-height:1.15}
+  .sec-head h2 em{font-style:italic;color:var(--gold-2)}
+  .sec-head p{color:var(--muted);margin-top:12px;max-width:52ch}
+
+  /* Меню */
+  .menu-grid{display:grid;gap:18px}
+  @media (min-width:680px){.menu-grid{grid-template-columns:1fr 1fr}}
+  .item{
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    display:flex;justify-content:space-between;gap:16px;align-items:flex-start;
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .item:hover{transform:translateY(-4px);border-color:rgba(217,160,102,.5);box-shadow:var(--shadow)}
+  .item h3{font-family:var(--font-display);font-size:1.15rem;font-weight:400;margin-bottom:4px}
+  .item p{font-size:.88rem;color:var(--muted)}
+  .price{font-family:var(--font-display);font-size:1.1rem;color:var(--gold-2);white-space:nowrap}
+
+  /* Команда */
+  .team{display:grid;gap:20px}
+  @media (min-width:680px){.team{grid-template-columns:repeat(3,1fr)}}
+  .member{
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;text-align:center;
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .member:hover{transform:translateY(-6px);border-color:rgba(217,160,102,.5);box-shadow:var(--shadow)}
+  .avatar{
+    width:84px;height:84px;border-radius:50%;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-size:2rem;color:#1a120c;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+    box-shadow:0 14px 30px -12px rgba(217,160,102,.7);
+  }
+  .member h3{font-family:var(--font-display);font-size:1.25rem;font-weight:400}
+  .member .role{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin:6px 0 14px}
+  .member p{font-size:.9rem;color:var(--muted)}
+
+  /* Где мы */
+  .visit{display:grid;gap:18px}
+  @media (min-width:680px){.visit{grid-template-columns:1fr 1fr}}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    backdrop-filter:blur(8px);
+  }
+  .panel h3{font-family:var(--font-display);font-size:1.1rem;font-weight:400;margin-bottom:8px;color:var(--gold-2)}
+  .panel p{color:var(--muted);font-size:.92rem}
+  .panel a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--gold)}
+  .panel a:hover{color:var(--gold-2)}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.06em}
+
+  /* Появление при скролле */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">Заказать сайт — <a href="https://t.me/auyiy">@auyiy</a> (Telegram)</div>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+    <div class="glow c"></div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <div class="logo">Тихий <b>час</b><small>кофейня · с 2019</small></div>
+      <nav>
+        <a href="#menu">Меню</a>
+        <a href="#team">Команда</a>
+        <a href="#visit">Где мы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">ремесленный кофе · обжарка каждую неделю</span>
+        <h1>Кофе, который<br>стоит <em>замедлиться</em></h1>
+        <p>Небольшая кофейня на углу. Три столика у окна, свежая обжарка и тишина по утрам — пока город ещё спит.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#menu">Смотреть меню</a>
+          <a class="btn ghost" href="#visit">Как добраться</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">меню</div>
+          <h2>Простое, но <em>честное</em></h2>
+          <p>Восемь позиций, которые мы сами пьём каждый день. Без сиропов и лишних слов.</p>
+        </div>
+        <div class="menu-grid">
+          <div class="item reveal"><div><h3>Эспрессо</h3><p>Двойной шот, обжарка «Тихий час»</p></div><span class="price">180 ₽</span></div>
+          <div class="item reveal"><div><h3>Флэт уайт</h3><p>Молоко 3.2%, плотная пенка</p></div><span class="price">240 ₽</span></div>
+          <div class="item reveal"><div><h3>Фильтр V60</h3><p>Эфиопия, светлая обжарка, цитрус</p></div><span class="price">260 ₽</span></div>
+          <div class="item reveal"><div><h3>Капучино</h3><p>Классика, без сиропов</p></div><span class="price">220 ₽</span></div>
+          <div class="item reveal"><div><h3>Какао</h3><p>Бельгийский шоколад, без сахара</p></div><span class="price">210 ₽</span></div>
+          <div class="item reveal"><div><h3>Круассан</h3><p>Миндальный, печём с утра</p></div><span class="price">190 ₽</span></div>
+          <div class="item reveal"><div><h3>Чизкейк</h3><p>Нью-Йорк, порция небольшая</p></div><span class="price">280 ₽</span></div>
+          <div class="item reveal"><div><h3>Печенье с солью</h3><p>Тёмный шоколад, морская соль</p></div><span class="price">120 ₽</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">команда</div>
+          <h2>Те, кто <em>варит</em></h2>
+          <p>Три человека, которые знают ваш заказ наизусть.</p>
+        </div>
+        <div class="team">
+          <div class="member reveal">
+            <div class="avatar">А</div>
+            <h3>Аня</h3>
+            <div class="role">бариста</div>
+            <p>Отвечает за эспрессо и за то, чтобы по утрам было тихо.</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar">М</div>
+            <h3>Марк</h3>
+            <div class="role">обжарщик</div>
+            <p>Каждую неделю пробует новый лот. Иногда приносит печенье.</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar">Л</div>
+            <h3>Лена</h3>
+            <div class="role">кондитер</div>
+            <p>Круассаны, чизкейк и всё, что успевает остыть до открытия.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">где мы</div>
+          <h2>Заходите <em>на огонёк</em></h2>
+        </div>
+        <div class="visit">
+          <div class="panel reveal"><h3>Адрес</h3><p>ул. Тихая, 4<br>вход со двора</p></div>
+          <div class="panel reveal"><h3>Часы</h3><p>Пн–Пт 8:00–20:00<br>Сб–Вс 9:00–18:00</p></div>
+          <div class="panel reveal"><h3>Телефон</h3><p><a href="tel:+70000000000">+7 000 000-00-00</a></p></div>
+          <div class="panel reveal"><h3>Почта</h3><p><a href="mailto:hi@tihiy-chas.example">hi@tihiy-chas.example</a></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Кофейня «Тихий час». Вымышленное заведение для примера.</div>
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    } else {
+      els.forEach(el => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
